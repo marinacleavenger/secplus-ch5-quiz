@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CompTIA Security+ — Chapter 5 Practice Quiz (20 Questions)</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --card:#121a33;
+    --ink:#e9efff;
+    --muted:#a9b4d0;
+    --accent:#7aa2ff;
+    --right:#2fbf71;
+    --wrong:#ff5252;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: linear-gradient(180deg, #0b1020, #0e1430);
+    color:var(--ink);
+  }
+  header{
+    padding:24px 16px 8px;
+    text-align:center;
+  }
+  h1{margin:0;font-size:clamp(22px,3.2vw,32px);}
+  p.subtitle{margin:.25rem 0 0;color:var(--muted)}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  .controls{
+    display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:8px 0 20px;
+  }
+  button{
+    border:0;border-radius:14px;padding:10px 16px;font-weight:600;
+    background:var(--accent);color:#0a0f22;cursor:pointer;transition:transform .05s ease, filter .2s ease;
+    box-shadow: 0 6px 24px rgba(122,162,255,.25);
+  }
+  button:active{transform:translateY(1px)}
+  button.secondary{background:#26315c;color:var(--ink);box-shadow:none}
+  button.ghost{background:transparent;color:var(--accent);outline:1px solid #33407a}
+  .scorebox{
+    background:var(--card);border:1px solid #22305e;border-radius:18px;padding:14px 16px;margin:0 auto 18px;max-width:820px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .scorebox span{color:var(--muted)}
+  .question{
+    background:var(--card);border:1px solid #22305e;border-radius:18px;padding:16px;margin:14px auto;max-width:820px;
+  }
+  .qhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .qnum{opacity:.8;font-weight:700;color:var(--muted)}
+  .qtext{margin:.4rem 0 .8rem;font-size:1.05rem;line-height:1.4}
+  ul.choices{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  li.choice{
+    background:#1a2347;border:1px solid #2a3a78;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .15s ease, border-color .15s ease;
+  }
+  li.choice:hover{background:#1e2a54}
+  li.choice.correct{border-color:var(--right);box-shadow:0 0 0 2px rgba(47,191,113,.2) inset}
+  li.choice.incorrect{border-color:var(--wrong);box-shadow:0 0 0 2px rgba(255,82,82,.15) inset}
+  .letter{font-weight:700;margin-right:8px;color:#c6d3ff}
+  .feedback{margin-top:10px;padding:10px 12px;border-radius:12px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.5)}
+  .feedback.no{background:rgba(255,82,82,.10);border:1px solid rgba(255,82,82,.5)}
+  .explain{color:var(--muted);margin-top:6px}
+  .footer-note{color:var(--muted);text-align:center;margin:22px 0 28px;font-size:.95rem}
+  code.k{background:#101530;border:1px solid #26315c;border-radius:8px;padding:2px 6px}
+</style>
+</head>
+<body>
+  <header>
+    <h1>CompTIA Security+ — Chapter 5 Practice Quiz</h1>
+    <p class="subtitle">Risk Management • Controls • Policies • BIA • Frameworks • Governance</p>
+  </header>
+  <div class="wrap">
+    <div class="scorebox">
+      <strong id="progress">Question 0 / 20</strong>
+      <span id="live-score">Score: 0</span>
+      <div class="controls">
+        <button id="finishBtn" class="secondary">Finish &amp; Show Score</button>
+        <button id="resetBtn" class="ghost">Reset &amp; Shuffle</button>
+      </div>
+    </div>
+
+    <div id="quiz"></div>
+    <div class="footer-note">
+      <div><strong>How it works:</strong> Choices are <em>shuffled every time</em> you load or reset. Click an option to see whether it’s correct and why.</div>
+      <div>Modeled after Security+ exam style questions for a Chapter 5 general review.</div>
+    </div>
+  </div>
+
+<script>
+// Fisher-Yates shuffle
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]]}return array}
+
+// Question bank
+const BANK = [
+  {
+    q: "Which statement best defines risk in the context of cybersecurity risk management?",
+    choices: [
+      {t:"A weakness that can be exploited by a threat actor", correct:false, e:"That describes a vulnerability, not risk."},
+      {t:"The likelihood and impact of a threat exploiting a vulnerability", correct:true, e:"Risk combines probability (likelihood) with consequence (impact) of a threat exploiting a vulnerability."},
+      {t:"Any attempt to circumvent security controls", correct:false, e:"That is a threat action or attack, not the full definition of risk."},
+      {t:"The total number of incidents an organization has experienced", correct:false, e:"Incidents recorded are historical metrics, not the definition of risk."}
+    ]
+  },
+  {
+    q: "A control that stops an attack before it succeeds (e.g., account lockout, input validation) is BEST described as:",
+    choices: [
+      {t:"Detective", correct:false, e:"Detective controls identify events after they’ve occurred."},
+      {t:"Corrective", correct:false, e:"Corrective controls restore systems after an incident."},
+      {t:"Preventive", correct:true, e:"Preventive controls aim to stop or block malicious activity before it causes harm."},
+      {t:"Compensating", correct:false, e:"Compensating controls provide an alternative when the primary control isn’t feasible."}
+    ]
+  },
+  {
+    q: "Which of the following is a managerial (administrative) control?",
+    choices: [
+      {t:"Firewall access control lists", correct:false, e:"That is a technical control."},
+      {t:"Security awareness training policy", correct:true, e:"Policies, procedures, and training are administrative (managerial) controls."},
+      {t:"Door badge readers", correct:false, e:"These are physical controls."},
+      {t:"Disk encryption", correct:false, e:"Encryption is a technical control."}
+    ]
+  },
+  {
+    q: "You are estimating potential losses using values for SLE and ARO. Which approach are you performing?",
+    choices: [
+      {t:"Qualitative risk analysis", correct:false, e:"Qualitative uses ratings like high/medium/low, not monetary values."},
+      {t:"Quantitative risk analysis", correct:true, e:"Quantitative uses numeric values such as SLE, ARO, and ALE to calculate money-based risk."},
+      {t:"Risk avoidance", correct:false, e:"Avoidance is a treatment strategy, not an analysis method."},
+      {t:"Tabletop exercise", correct:false, e:"Exercises validate plans; they are not risk calculations."}
+    ]
+  },
+  {
+    q: "Single Loss Expectancy (SLE) is calculated as:",
+    choices: [
+      {t:"SLE = ARO × ALE", correct:false, e:"This inverts the relationship."},
+      {t:"SLE = Exposure Factor × Asset Value", correct:true, e:"SLE equals the portion of asset value lost per incident (EF) multiplied by the asset value (AV)."},
+      {t:"SLE = ALE × AV", correct:false, e:"That is not a standard formula."},
+      {t:"SLE = ARO / AV", correct:false, e:"Incorrect relationship."}
+    ]
+  },
+  {
+    q: "Annual Loss Expectancy (ALE) is:",
+    choices: [
+      {t:"ALE = SLE × ARO", correct:true, e:"ALE multiplies the loss per incident (SLE) by the annual rate of occurrence (ARO)."},
+      {t:"ALE = AV × EF", correct:false, e:"AV × EF is SLE, not ALE."},
+      {t:"ALE = MTBF − MTTR", correct:false, e:"These are reliability/repair metrics, not financial risk."},
+      {t:"ALE = RTO × RPO", correct:false, e:"RTO/RPO are BIA objectives, not ALE."}
+    ]
+  },
+  {
+    q: "In a Business Impact Analysis (BIA), the objective that limits data loss to a specific point in time is:",
+    choices: [
+      {t:"RTO (Recovery Time Objective)", correct:false, e:"RTO sets the max acceptable downtime."},
+      {t:"MTTR (Mean Time To Repair)", correct:false, e:"MTTR is an operational recovery metric."},
+      {t:"RPO (Recovery Point Objective)", correct:true, e:"RPO defines how much data loss (in time) is tolerable, e.g., last backup timestamp."},
+      {t:"MTBF (Mean Time Between Failures)", correct:false, e:"MTBF is a reliability metric."}
+    ]
+  },
+  {
+    q: "Selecting cyber insurance to handle residual risk exemplifies which risk response?",
+    choices: [
+      {t:"Risk acceptance", correct:false, e:"Acceptance means tolerating the risk without additional controls."},
+      {t:"Risk transference", correct:true, e:"Transference shifts financial impact to a third party (e.g., insurer)."},
+      {t:"Risk mitigation", correct:false, e:"Mitigation reduces likelihood/impact by applying controls."},
+      {t:"Risk avoidance", correct:false, e:"Avoidance eliminates the activity causing the risk."}
+    ]
+  },
+  {
+    q: "Which security documents hierarchy is correct from highest-level to most detailed?",
+    choices: [
+      {t:"Procedures → Policies → Standards → Guidelines", correct:false, e:"Policies sit at the top, not procedures."},
+      {t:"Policies → Standards → Guidelines → Procedures", correct:true, e:"Policies set direction; standards/guidelines add specificity; procedures define steps."},
+      {t:"Standards → Policies → Procedures → Guidelines", correct:false, e:"Order is incorrect."},
+      {t:"Guidelines → Procedures → Policies → Standards", correct:false, e:"Order is incorrect."}
+    ]
+  },
+  {
+    q: "Who is primarily accountable for determining data classification and acceptable use of a dataset?",
+    choices: [
+      {t:"Data custodian", correct:false, e:"Custodians implement safeguards and handle day-to-day protection."},
+      {t:"Data owner", correct:true, e:"The data owner is accountable for classification and policy decisions."},
+      {t:"Data processor", correct:false, e:"Processors handle data on behalf of a controller/owner."},
+      {t:"Privacy officer", correct:false, e:"Privacy officers oversee compliance but aren’t the primary classifiers."}
+    ]
+  },
+  {
+    q: "A company cannot deploy the ideal control due to cost and instead deploys multi-factor approvals as an alternative. This is BEST described as a:",
+    choices: [
+      {t:"Deterrent control", correct:false, e:"Deterrent discourages, but this is an alternative to a primary control."},
+      {t:"Compensating control", correct:true, e:"Compensating controls provide an alternative that meets the intent of a primary control when it isn’t feasible."},
+      {t:"Detective control", correct:false, e:"Detective identifies events after the fact."},
+      {t:"Corrective control", correct:false, e:"Corrective restores systems after incidents."}
+    ]
+  },
+  {
+    q: "What is the main purpose of configuration baselines and change management in risk management?",
+    choices: [
+      {t:"To ensure all assets are encrypted", correct:false, e:"Encryption is one control among many, not the core purpose."},
+      {t:"To minimize unauthorized or untested changes that could increase risk", correct:true, e:"Baselines and change control prevent drift and ensure changes are planned, tested, and approved."},
+      {t:"To eliminate patching needs", correct:false, e:"Patching remains necessary."},
+      {t:"To achieve zero risk across systems", correct:false, e:"Zero risk is unrealistic; we manage and reduce risk."}
+    ]
+  },
+  {
+    q: "During third-party risk management, which document defines uptime and performance commitments?",
+    choices: [
+      {t:"MOU", correct:false, e:"MOUs outline mutual intentions, not strict performance metrics."},
+      {t:"BPA", correct:false, e:"Business Partnership Agreements define relationships and profit-sharing terms."},
+      {t:"SLA", correct:true, e:"Service Level Agreements specify measurable service targets (e.g., uptime/latency)."},
+      {t:"NDA", correct:false, e:"NDAs restrict information disclosure."}
+    ]
+  },
+  {
+    q: "Which framework provides a lifecycle approach to risk with steps like Categorize, Select, Implement, Assess, Authorize, and Monitor?",
+    choices: [
+      {t:"CIS Critical Security Controls", correct:false, e:"CIS Controls are a prioritized set of controls, not a formal risk authorization lifecycle."},
+      {t:"NIST Risk Management Framework (RMF)", correct:true, e:"RMF uses the CSIAAM steps: Categorize, Select, Implement, Assess, Authorize, Monitor."},
+      {t:"ISO/IEC 27001 Annex A", correct:false, e:"Annex A lists controls but isn’t itself the RMF lifecycle."},
+      {t:"SOC 2 Trust Services Criteria", correct:false, e:"SOC 2 is an attestation standard, not the RMF lifecycle."}
+    ]
+  },
+  {
+    q: "Which of the following is MOST likely a physical deterrent control?",
+    choices: [
+      {t:"Security awareness training", correct:false, e:"Administrative control."},
+      {t:"CCTV signs and lighting", correct:true, e:"Visible cameras, signs, and lighting deter would-be intruders (physical deterrent)."},
+      {t:"SIEM correlation rules", correct:false, e:"Technical detective/preventive."},
+      {t:"Backups", correct:false, e:"Backups are corrective/recovery controls."}
+    ]
+  },
+  {
+    q: "A tabletop exercise primarily helps an organization to:",
+    choices: [
+      {t:"Recover data to the last backup time", correct:false, e:"That’s related to RPO, not the purpose of tabletop exercises."},
+      {t:"Validate plans and roles by walking through scenarios", correct:true, e:"Tabletops are discussion-based simulations to test coordination, gaps, and assumptions."},
+      {t:"Prove regulatory certification compliance", correct:false, e:"Exercises improve readiness; certification is a separate process."},
+      {t:"Eliminate the need for incident response runbooks", correct:false, e:"Tabletops complement, not replace, runbooks."}
+    ]
+  },
+  {
+    q: "Which statement about risk register entries is MOST accurate?",
+    choices: [
+      {t:"They should only list accepted risks", correct:false, e:"Registers track all identified risks and statuses."},
+      {t:"They should include owner, likelihood, impact, treatment, and status", correct:true, e:"A complete entry identifies ownership, ratings, response, and tracking state."},
+      {t:"They are created only after incidents occur", correct:false, e:"They’re built during risk identification, before incidents."},
+      {t:"They replace the need for asset inventories", correct:false, e:"Asset inventories inform risk, but registers don’t replace them."}
+    ]
+  },
+  {
+    q: "What BEST distinguishes risk mitigation from risk avoidance?",
+    choices: [
+      {t:"Mitigation transfers risk to a third party; avoidance accepts it", correct:false, e:"That describes transference and acceptance."},
+      {t:"Mitigation reduces likelihood/impact; avoidance eliminates the risky activity", correct:true, e:"Avoidance stops doing the activity. Mitigation applies controls to reduce risk while continuing operations."},
+      {t:"Mitigation is qualitative; avoidance is quantitative", correct:false, e:"Not accurate distinctions."},
+      {t:"Mitigation applies only to physical risks", correct:false, e:"Mitigation applies broadly across risk types."}
+    ]
+  },
+  {
+    q: "Which is the BEST example of a detective control?",
+    choices: [
+      {t:"Account lockout after five failed attempts", correct:false, e:"That’s preventive."},
+      {t:"Daily review of audit logs for anomalies", correct:true, e:"Reviewing logs detects events after or as they occur."},
+      {t:"Hot standby site", correct:false, e:"That’s a corrective/recovery measure."},
+      {t:"Security awareness training", correct:false, e:"Administrative preventive/deterrent, not detective."}
+    ]
+  },
+  {
+    q: "A vendor announces that a critical software line is reaching End of Service Life (EOSL). Which risk is MOST relevant?",
+    choices: [
+      {t:"Inability to sign an NDA", correct:false, e:"Unrelated."},
+      {t:"Loss of security patches and support increasing exposure", correct:true, e:"EOSL/EOL increases vulnerability exposure due to no new fixes or support."},
+      {t:"Excessive uptime according to the SLA", correct:false, e:"Uptime is a benefit, not a risk."},
+      {t:"Violation of principle of least privilege", correct:false, e:"Unrelated to EOSL."}
+    ]
+  },
+  {
+    q: "Within governance, which role is MOST responsible for implementing controls and routine data protection operations?",
+    choices: [
+      {t:"Data owner", correct:false, e:"Owner decides classification and policy."},
+      {t:"Data custodian", correct:true, e:"Custodians implement controls, backups, permissions, and day-to-day protection tasks."},
+      {t:"Executive sponsor", correct:false, e:"Sponsors champion initiatives but don’t run daily controls."},
+      {t:"Privacy counsel", correct:false, e:"Counsel provides legal guidance."}
+    ]
+  },
+  {
+    q: "Which statement BEST describes the purpose of a standard vs. a guideline?",
+    choices: [
+      {t:"Standards are optional recommendations; guidelines are mandatory rules", correct:false, e:"It’s the opposite."},
+      {t:"Standards are mandatory requirements; guidelines are recommended best practices", correct:true, e:"Standards are must-do; guidelines are should-do."},
+      {t:"Both are high-level strategic statements", correct:false, e:"That’s the role of policies."},
+      {t:"Neither relates to policies", correct:false, e:"Both refine and support policy implementation."}
+    ]
+  }
+];
+
+let state = {answered:0, correct:0};
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+  state.answered = 0; state.correct = 0;
+  document.getElementById('live-score').textContent = `Score: ${state.correct}`;
+  document.getElementById('progress').textContent = `Question ${state.answered} / ${BANK.length}`;
+
+  BANK.forEach((qobj, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question';
+
+    // clone & shuffle choices
+    const choices = qobj.choices.map((c)=>({ ...c }));
+    shuffle(choices);
+
+    const head = document.createElement('div');
+    head.className = 'qhead';
+    head.innerHTML = `<div class="qnum">Q${idx+1}</div>`;
+    card.appendChild(head);
+
+    const qt = document.createElement('div');
+    qt.className = 'qtext';
+    qt.textContent = qobj.q;
+    card.appendChild(qt);
+
+    const ul = document.createElement('ul');
+    ul.className = 'choices';
+    card.appendChild(ul);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    card.appendChild(feedback);
+
+    let locked = false;
+
+    choices.forEach((choice, cIdx) => {
+      const li = document.createElement('li');
+      li.className = 'choice';
+      const letter = String.fromCharCode(65 + cIdx);
+      li.innerHTML = `<span class="letter">${letter}.</span> ${choice.t}`;
+      li.addEventListener('click', () => {
+        if(locked) return;
+        locked = true;
+        state.answered++;
+        if(choice.correct){
+          li.classList.add('correct');
+          feedback.classList.add('ok','show');
+          feedback.innerHTML = `✅ <strong>Correct.</strong> <div class="explain">${choice.e}</div>`;
+          state.correct++;
+        } else {
+          li.classList.add('incorrect');
+          feedback.classList.add('no','show');
+          const correctText = choices.find(c=>c.correct)?.t || "";
+          feedback.innerHTML = `❌ <strong>Incorrect.</strong> <div class="explain">Correct answer: <em>${correctText}</em>.<br>${choice.e}</div>`;
+        }
+        // mark other options as disabled
+        Array.from(ul.children).forEach(ch => ch.style.pointerEvents = 'none');
+        // update score/progress
+        document.getElementById('live-score').textContent = `Score: ${state.correct}`;
+        document.getElementById('progress').textContent = `Question ${state.answered} / ${BANK.length}`;
+      });
+      ul.appendChild(li);
+    });
+
+    quiz.appendChild(card);
+  });
+}
+
+document.getElementById('finishBtn').addEventListener('click', ()=>{
+  const total = BANK.length;
+  const msg = `You scored ${state.correct} / ${total} (${Math.round((state.correct/total)*100)}%).`;
+  alert(msg);
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  // Full reshuffle: also shuffle the question order for freshness (optional)
+  // shuffle(BANK); // uncomment if you want question order to change too
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// initial render
+render();
+</script>
+</body>
+</html>
